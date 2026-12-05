@@ -1,9 +1,5 @@
 #include "includes.h"
 
-//480x360 video dimension
-//�@#W$9876543210?!abc;:+=-,._ 
-//string Colors = " .-+*wGHM#&%@"; old
-
 static char getValue(int pVal) {
 	const double denumerator = 255.0 / 27.0;
 	int density = pVal/ denumerator;	
@@ -52,10 +48,6 @@ int  main() {
 	auto prev_time_in_seconds = time_point_cast<seconds>(m_BeginFrame);
 
 	for (int i = 0; i < maxFrames;i++) {
-		
-
-		
-	
 		cap.read(img);
 		
 		if (!img.empty())
@@ -93,10 +85,7 @@ int  main() {
 			m_BeginFrame = m_EndFrame;
 			m_EndFrame = m_BeginFrame + invFpsLimit;
 		}
-		
-		
 	}
-
 	cap.release();
 	std::cout << ":D - Wanoh";
 	waitKey(10000);
