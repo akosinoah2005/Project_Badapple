@@ -2,10 +2,10 @@
 
 static char getValue(int pVal) {
 	const double denumerator = 255.0 / 27.0;
-	int density = pVal/ denumerator;	
+	int density = (int)(pVal / denumerator);
 
 	string Colors = " _.,-=+:;cba!?0123456789$W#@";
-	return Colors[density==255?density-1:density];
+	return Colors[static_cast<int64_t>(density == 255 ? density - 1 : density)];
 }
 
 int  main() {

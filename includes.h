@@ -2,12 +2,9 @@
 #include <opencv2/imgcodecs.hpp>
 #include <opencv2/highgui.hpp>
 #include <opencv2/imgproc.hpp>
-#include <fstream>
 #include <Windows.h>
 #include <string>
 #include <filesystem>
-#include <sstream>
-#include <thread>
 #include <chrono>
 using namespace std;
 using namespace cv;
