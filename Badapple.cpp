@@ -56,12 +56,12 @@ int  main() {
 			SetConsoleCursorPosition(output, position);
 
 			cvtColor(img, imgGrey, COLOR_BGR2GRAY);
-			resize(imgGrey, imgResize, Size(156, 35));//156 46 old & 120x30 & 156, 35 whole screen
+			resize(imgGrey, imgResize, Size(156, 34));//156 46 old & 120x30 & 156, 34 whole screen
 
 			for (int k = 0; k < imgResize.rows; k++) {
 				for (int j = 0; j < imgResize.cols; j++) {
 					//getPixelValue
-					pixelvalue = (int)imgResize.at<uchar>(k, j);
+					pixelvalue = (int)*imgResize.ptr<uchar>(k, j);
 					message += getValue(pixelvalue);
 				}
 				message += '\n';
