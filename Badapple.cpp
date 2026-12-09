@@ -33,7 +33,6 @@ int  main() {
 	double frameRate = cap.get(CAP_PROP_FPS);
 
 	string message = "";
-	int pixelvalue = 0;
 	
 	Mat img{};
 	Mat imgGrey{};
@@ -61,8 +60,7 @@ int  main() {
 			for (int k = 0; k < imgResize.rows; k++) {
 				for (int j = 0; j < imgResize.cols; j++) {
 					//getPixelValue
-					pixelvalue = (int)*imgResize.ptr<uchar>(k, j);
-					message += getValue(pixelvalue);
+					message += getValue((int)imgResize.ptr<uchar>(k, j));
 				}
 				message += '\n';
 			}
