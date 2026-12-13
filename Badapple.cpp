@@ -45,22 +45,27 @@ int  main() {
 	auto m_EndFrame = m_BeginFrame + invFpsLimit;
 	unsigned frame_count_per_second = 0;
 	auto prev_time_in_seconds = time_point_cast<seconds>(m_BeginFrame);
+	system("cls");
 
 	for (int i = 0; i < maxFrames;i++) {
 		cap.read(img);
 		
 		if (!img.empty())
 		{
+			
 			//place the cursor at the upper-right of the termina
 			SetConsoleCursorPosition(output, position);
 
 			cvtColor(img, imgGrey, COLOR_BGR2GRAY);
+			
 			resize(imgGrey, imgResize, Size(156, 34));//156 46 old & 120x30 & 156, 34 whole screen
 
 			for (int k = 0; k < imgResize.rows; k++) {
 				for (int j = 0; j < imgResize.cols; j++) {
 					//getPixelValue
-					message += getValue((int)imgResize.ptr<uchar>(k, j));
+					
+					message += getValue((int)*imgResize.ptr<uchar>(k, j));
+					
 				}
 				message += '\n';
 			}

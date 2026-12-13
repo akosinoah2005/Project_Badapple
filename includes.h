@@ -6,11 +6,12 @@
 #include <string>
 #include <filesystem>
 #include <chrono>
+#include <thread>
 using namespace std;
 using namespace cv;
 using namespace filesystem;
 using namespace std::chrono;
 
-char getValue(int pVal);
+static char getValue(int pVal);
 COORD position = { 0, 0 };
 HANDLE output = GetStdHandle(STD_OUTPUT_HANDLE);
